@@ -1,0 +1,475 @@
+/* ================= FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ================= VARIABLES ================= */
+:root {
+    --font-family: 'Inter', sans-serif;
+
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+
+    --primary-blue: #2563eb;
+    --accent-calm: #10b981;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-hover: #f1f5f9;
+
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border-light: #e5e7eb;
+
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+}
+
+/* ================= BASE ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg) 0;
+}
+
+.logo h1 {
+    font-size: var(--font-size-2xl);
+    color: var(--primary-blue);
+}
+
+.logo p {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+.nav {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--bg-hover);
+    color: var(--primary-blue);
+}
+
+/* ================= MAIN ================= */
+
+.main-content {
+    padding: var(--spacing-xl) 0;
+}
+
+/* ================= MUSIC PAGE ================= */
+
+/* Intent Banner */
+.intent-banner {
+    background: linear-gradient(90deg, #2563eb, #1e3a8a);
+    color: white;
+    font-weight: 700;
+    text-align: center;
+    padding: 20px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Page Title Section */
+.page-title-section {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.page-title-section h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.page-title-section p {
+    font-size: var(--font-size-base);
+    color: var(--text-muted);
+}
+
+/* Music List - Vertical Layout */
+.music-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Music Card - Full Width */
+.music-card {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Track Info - Left Side */
+.track-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.track-name {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.track-artist {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.track-album {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+}
+
+/* Spotify Embed - Fixed Height */
+.spotify-embed {
+    margin-top: var(--spacing-md);
+}
+
+.spotify-embed iframe {
+    width: 300px;
+    height: 80px;
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+/* Track Actions - Right Side */
+.track-actions {
+    flex-shrink: 0;
+}
+
+.play-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 22px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.play-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ================= VIDEOS PAGE ================= */
+
+/* Video List - Vertical Layout */
+.video-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Video Card - Full Width */
+.video-card {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Video Info - Left Side */
+.video-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.video-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+/* YouTube Embed - Fixed Height */
+.video-embed {
+    margin-top: var(--spacing-md);
+}
+
+.video-embed iframe {
+    width: 400px;
+    height: 225px;
+    border: none;
+    border-radius: var(--radius-md);
+}
+
+/* Video Actions - Right Side */
+.video-actions {
+    flex-shrink: 0;
+}
+
+.watch-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 22px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.watch-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ================= MUDRAS PAGE ================= */
+
+/* Mudra List - Vertical Layout */
+.mudra-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Mudra Card - Full Width */
+.mudra-card {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.mudra-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Mudra Info - Left Side */
+.mudra-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.mudra-name {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.mudra-benefit {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    color: var(--accent-calm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.mudra-instruction {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Mudra Actions - Right Side */
+.mudra-actions {
+    flex-shrink: 0;
+}
+
+.practice-button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 22px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.practice-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ================= QUOTES PAGE ================= */
+
+/* Quote List - Vertical Layout */
+.quote-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Quote Card - Full Width */
+.quote-card {
+    background-color: #f1f5f9;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.quote-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Quote Info - Left Side */
+.quote-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.quote-text {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.quote-author {
+    font-size: var(--font-size-lg);
+    color: var(--accent-calm);
+    font-weight: 500;
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Quote Actions - Right Side */
+.quote-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.save-button, .share-button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.save-button:hover, .share-button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    margin-top: var(--spacing-xl);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+    .music-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Wellness - AI-Powered Recommendation System</title>
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        /* Landing page specific styles */
+        .landing-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-xl);
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        
+        .landing-content {
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .landing-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.2;
+        }
+        
+        .landing-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.5;
+            font-weight: 400;
+        }
+        
+        .cta-button {
+            background-color: var(--accent-calm);
+            color: white;
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            border-radius: var(--radius-xl);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .cta-button:hover {
+            background-color: #2c5aa0;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: var(--spacing-2xl) 0;
+            text-align: left;
+        }
+        
+        .feature-list li {
+            padding: var(--spacing-sm) 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            color: var(--accent-happy);
+            font-weight: 700;
+            font-size: var(--font-size-lg);
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="landing-content">
+            <h1 class="landing-title">
+                Emotion Wellness
+            </h1>
+            <p class="landing-subtitle">
+                AI-powered emotional wellness platform that understands your mood and provides personalized recommendations for music, videos, mudras, and quotes.
+            </p>
+            
+            <a href="{{ url_for('home') }}" class="cta-button">
+                <span>Start Detection</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            
+            <ul class="feature-list">
+                <li>Real-time emotion detection using advanced AI</li>
+                <li>Personalized content recommendations</li>
+                <li>Music, videos, mudras, and motivational quotes</li>
+                <li>Calm, modern, and intuitive interface</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

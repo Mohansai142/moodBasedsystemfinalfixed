@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Based Recommendation System - Music</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Mood Based Recommendation System</h1>
+                    <p>Personalized Music Recommendations</p>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('detector') }}" class="nav-link">Detector</a>
+                    <a href="{{ url_for('menu') }}" class="nav-link active">Menu</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Intent Banner -->
+            <div class="intent-banner">
+                Emotion: {{ emotion | upper }}
+            </div>
+
+            <!-- Title -->
+            <div class="page-title-section">
+                <h1>Music Recommendations</h1>
+                <p>Personalized tracks based on your emotional state</p>
+            </div>
+
+            <!-- Music List -->
+            {% if data is not none and not data.empty %}
+            <div class="music-list">
+
+                {% for row in data.itertuples() %}
+                <div class="music-card">
+
+                    <div class="track-info">
+                        <div class="track-name">{{ row.Name }}</div>
+                        <div class="track-artist">{{ row.Artist }}</div>
+                        <div class="track-album">{{ row.Album }}</div>
+
+                        <!-- ✅ SAFE SPOTIFY EMBED -->
+                        {% if row.URL %}
+                        <div class="spotify-embed">
+                            <iframe src="https://open.spotify.com/embed/track/{{ row.URL }}" width="100%" height="80"
+                                frameborder="0" allow="encrypted-media">
+                            </iframe>
+                        </div>
+                        {% else %}
+                        <div class="no-preview">
+                            No preview available
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- ✅ PLAY BUTTON -->
+                    <div class="track-actions">
+                        {% if row.URL %}
+                        <a href="https://open.spotify.com/track/{{ row.URL }}" target="_blank" class="play-button">
+                            Play on Spotify
+                        </a>
+                        {% endif %}
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>No music recommendations available</h3>
+            </div>
+            {% endif %}
+
+            <!-- Back -->
+            <div class="back-section">
+                <a href="{{ url_for('menu') }}" class="back-button">
+                    ← Back to Menu
+                </a>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+# Codebase Analysis: Emotion-Based Music & Wellness Recommender
+
+This document provides a comprehensive technical breakdown of the project architecture, machine learning pipelines, NLP integrations, and APIs.
+
+## 1. High-Level Architecture
+The project is built as a monolithic web application using **Flask**. It operates in real-time, leveraging a webcam stream to analyze user emotions, which are then passed through an intent classification pipeline to generate hyper-personalized multi-modal recommendations (Music, Videos, Mudras, and Quotes).
+
+**Tech Stack:**
+* **Backend:** Python 3, Flask
+* **Computer Vision:** OpenCV (Face Detection), TensorFlow / Keras (Emotion Classification)
+* **NLP:** HuggingFace Transformers (DistilBERT), PyTorch
+* **Data Processing:** Pandas, NumPy
+* **APIs:** Spotipy (Spotify API), YouTube Data API v3, API-Ninjas (Quotes)
+
+---
+
+## 2. Machine Learning Pipelines
+
+### A. Computer Vision: Real-time Emotion Detection (`core/camera.py`)
+This module handles real-time face tracking and emotion classification.
+- **Face Detection:** Uses OpenCV's Haar cascades (`haarcascade_frontalface_default.xml`) to isolate faces in the webcam feed.
+- **Emotion Classifier (`models/emotion_model.keras`):** 
+  - A Fine-tuned **ResNet50V2** CNN model augmented with a spatial attention block.
+  - Takes a 48x48 grayscaled image as input.
+  - Predicts 7 emotions: *Angry, Disgust, Fear, Happy, Neutral, Sad, Surprise*.
+- **Smoothing Mechanism:** To avoid erratic flickering in the UI, an `EmotionSmoother` class queues predictions over a rolling 5-frame window and outputs a weighted average based on model confidence.
+
+### B. NLP: Intent Classification (`core/intent_classifier.py`)
+Emotions don't always directly map to what a user *wants*. This pipeline translates the detected emotion (and optional user text inputs) into an actionable "intent".
+- **Embeddings:** Uses **DistilBERT** (`distilbert-base-uncased`) to convert text into high-dimensional vector embeddings.
+- **Cosine Similarity:** Pre-generates reference embeddings for 5 base intents (`calm`, `energetic`, `uplifting`, `focus`, `sad_comfort`). Input text is embedded and compared against these using Cosine Similarity to find the closest match.
+- **Prompt Generation (`core/text_builder.py`):** Combines the camera's emotion label and the user's manual text into a unified string (e.g., *"Detected emotion: Sad. User wants: energetic songs"*).
+
+---
+
+## 3. External API Integrations
+
+### Spotify Integration
+The app heavily relies on Spotify and handles it in two robust ways:
+1. **OAuth Flow (`app.py`):** Manages user authentication (Spotipy OAuth) giving access to playback and private playlists. It caches tokens locally (`.spotify_cache`).
+2. **Client Credentials Flow (`core/spotify_intent_mapper.py`):** Operates without user login to serve general recommendations.
+- **Tri-level Fallback System:** 
+  1. Tries to fetch tracks directly from intent-specific predefined Playlists.
+  2. If the playlist fails/times out, it switches to a semantic search query mimicking the intent.
+  3. If API limits are hit entirely, it falls back to a hardcoded local DataFrame of generic song links.
+
+### YouTube API (`app.py`)
+- Searches YouTube for videos corresponding to the calculated user intent (e.g., extracting workout motivation videos if the intent is "energetic").
+
+### Quotes API (`app.py`)
+- Pings **API-Ninjas Quotes Endpoint**. Captures 10 inspirational quotes at random to display on the quotes page. Includes a safe hardcoded fallback array if network issues occur.
+
+---
+
+## 4. Directory Structure Mapping
+
+```text
+music-main/
+├── app.py                      # Application Entry Point & Route Controller
+├── core/                       
+│   ├── camera.py               # Video streaming and computer vision inference
+│   ├── intent_classifier.py    # PyTorch DistilBERT similarity matcher
+│   ├── text_builder.py         # Merges vision and text streams
+│   └── spotify_intent_mapper.py# Logic for Spotify API song fetching
+├── models/
+│   ├── emotion_model.keras     # Main CNN weights
+│   ├── model.h5                # Legacy model (unused backup)
+│   └── haarcascade_...         # OpenCV face tracking weights
+├── data/
+│   ├── mudras.json             # Dataset of hand gestures & instructions
+│   └── intent_dataset.csv      # Reference constraints
+├── scripts/
+│   ├── train.py                # Model training script for ResNet50V2
+│   ├── Spotipy.py              # Script to mass-scrape Spotify to CSVs
+│   └── load_model_safe.py      # Quick script to verify model loading
+├── tests/                      # Contains lightweight test scripts
+├── static/                     # Vanilla CSS stylesheets and images
+└── templates/                  # Jinja2 HTML templates
+```
+
+## 5. Summary & Strengths
+* **Highly Resilient Design:** The inclusion of "fallback data" mechanisms for Spotify, YouTube, and Quotes ensures that the application never breaks even if API quotas are exhausted or internet connectivity fails.
+* **Smart Intent Mapping:** Rather than simply recommending "sad music for a sad face", the NLP bridge creates complex intent resolving, allowing the app to recommend uplifting music to counter sadness. 
+* **Optimized Architecture:** By isolating core functionalities into the `core/` folder, the software strictly separates routing (`app.py`) from business logic, aligning perfectly with standard software production practices.

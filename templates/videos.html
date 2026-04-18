@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Based Recommendation System - Videos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Mood Based Recommendation System</h1>
+                    <p>Personalized Video Recommendations</p>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('detector') }}" class="nav-link">Detector</a>
+                    <a href="{{ url_for('menu') }}?intent={{ intent }}" class="nav-link active">Menu</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Intent Banner -->
+            <div class="intent-banner">
+                Emotion: {{ emotion | upper }}
+            </div>
+
+            <!-- Page Title -->
+            <div class="page-title-section">
+                <h1>Video Recommendations</h1>
+                <p>Curated videos to match your emotional state</p>
+            </div>
+
+            <!-- Video List -->
+            {% if data is not none and not data.empty %}
+                <div class="video-list">
+                    {% for row in data.itertuples() %}
+                    <div class="video-card">
+                        <!-- Left Side: Video Info -->
+                        <div class="video-info">
+                            <div class="video-title">{{ row.title }}</div>
+                            
+                            <!-- YouTube Embed -->
+                            <div class="video-embed">
+                                <iframe
+                                    src="{{ row.embed_link }}?rel=0&showinfo=0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Watch Button -->
+                        <div class="video-actions">
+                            <a href="{{ row.embed_link }}" target="_blank" class="watch-button">
+                                Watch
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🎬</div>
+                    <h3>No video recommendations available</h3>
+                    <p>Please run the <a href="{{ url_for('detector') }}">emotion detector</a> first to get personalized video recommendations.</p>
+                </div>
+            {% endif %}
+
+            <!-- Back to Menu -->
+            <div class="back-section">
+                <a href="{{ url_for('menu') }}?intent={{ intent }}" class="back-button">
+                    ← Back to Menu
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* --- Recommendations Layout --- */
+
+.recommendations-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    padding: var(--spacing-lg) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.header-right {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+/* Main Container */
+
+.recommendations-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl) var(--spacing-lg);
+}
+
+.recommendations-container {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    overflow: visible; /* FIXED */
+}
+
+/* Intent Badge */
+
+.intent-badge {
+    background: linear-gradient(135deg, var(--accent-calm) 0%, #2c5aa0 100%);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: center;
+}
+
+/* Tabs */
+
+.tab-navigation {
+    display: flex;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.tab-button {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button.active {
+    color: var(--accent-calm);
+    border-bottom-color: var(--accent-calm);
+    background-color: var(--bg-card);
+}
+
+/* FIXED: Removed min-height and scroll conflicts */
+
+.tab-content {
+    min-height: auto;
+}
+
+.tab-pane {
+    display: none;
+    padding: var(--spacing-2xl);
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* MUSIC GRID FIX */
+
+.music-list {
+    display: grid;  /* changed from flex */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.music-item {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+}
+
+.music-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.track-name {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.track-artist,
+.track-album {
+    font-size: var(--font-size-sm);
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.spotify-embed {
+    margin-top: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.spotify-player {
+    width: 100%;
+    height: 80px;
+    border-radius: var(--radius-lg);
+}
+
+/* VIDEO GRID */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* MUDRA GRID */
+
+.mudra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* QUOTES */
+
+.quotes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* REMOVE SCROLL AREA COMPLETELY */
+
+/* DELETED:
+.content-scrollable {
+    max-height: 500px;
+    overflow-y: auto;
+}
+*/
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .tab-pane {
+        padding: var(--spacing-lg);
+    }
+
+    .music-list,
+    .video-grid,
+    .mudra-grid {
+        grid-template-columns: 1fr;
+    }
+}

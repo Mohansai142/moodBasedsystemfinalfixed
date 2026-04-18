@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Based Recommendation System - Detection History</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <style>
+        .history-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .history-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .history-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        
+        .history-header p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+        
+        .history-table {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+        }
+        
+        .history-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .history-table th {
+            background: #f8fafc;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .history-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .history-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .emotion-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .emotion-happy {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .emotion-sad {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .emotion-neutral {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .emotion-angry {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .emotion-fear {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+        
+        .emotion-surprise {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .intent-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        
+        .confidence-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .confidence-bar {
+            width: 60px;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: #10b981;
+            border-radius: 4px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .back-button:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+        
+        .empty-history {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+        
+        .empty-history-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .history-table {
+                overflow-x: auto;
+            }
+            
+            .history-table table {
+                min-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="history-container">
+        <!-- Header -->
+        <div class="history-header">
+            <h1>Detection History</h1>
+            <p>Track your emotional wellness journey over time</p>
+        </div>
+
+        <!-- History Table -->
+        {% if history %}
+        <div class="history-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Detected Emotion</th>
+                        <th>Intent</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.date }}</td>
+                        <td>
+                            <span class="emotion-badge emotion-{{ item.emotion.lower() }}">
+                                {{ item.emotion }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="intent-badge">{{ item.intent }}</span>
+                        </td>
+                        <td>
+                            <div class="confidence-score">
+                                <span>{{ "%.0f"|format(item.confidence * 100) }}%</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: {{ item.confidence * 100 }}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-history">
+            <div class="empty-history-icon">📊</div>
+            <h3>No Detection History</h3>
+            <p>Start detecting emotions to build your wellness history.</p>
+        </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div style="text-align: center;">
+            <a href="{{ url_for('menu') }}" class="back-button">
+                ← Back to Menu
+            </a>
+        </div>
+    </div>
+</body>
+</html>

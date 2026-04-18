@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Based Recommendation System - Detector</title>
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/detector.css') }}">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="detector-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="page-title">
+                    <span class="page-icon">📷</span>
+                    Mood Based Recommendation System
+                </h1>
+            </div>
+            
+            <div class="header-right">
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="{{ url_for('menu') }}" class="nav-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    Menu
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="detector-main">
+        <div class="detector-container">
+            
+            <!-- Left Panel -->
+            <section class="left-panel">
+                <!-- Webcam Feed Card -->
+                <div class="panel-card webcam-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Live Emotion Detection</h2>
+                        <div class="status-indicator live">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Live</span>
+                        </div>
+                    </div>
+                    
+                    <div class="webcam-container">
+                        <img src="{{ url_for('video_feed') }}"
+                             id="video_stream"
+                             alt="Live Video Feed"
+                             class="webcam-feed">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel -->
+            <section class="right-panel">
+                <!-- User Intent Input -->
+                <div class="panel-card intent-card">
+                    <div class="card-header">
+                        <h3 class="card-title">User Intent</h3>
+                    </div>
+                    
+                    <div class="intent-content">
+                        <label for="userText" class="intent-label">
+                            What kind of content would you like? (optional)
+                        </label>
+                        <textarea
+                            id="userText"
+                            placeholder="e.g. calm but not sad, energetic workout, focus music"
+                            class="intent-input"
+                            rows="3"></textarea>
+                        <p class="intent-hint">
+                            Leave empty to let system decide automatically based on your detected emotion.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="panel-card controls-card">
+                    <div class="controls-content">
+                        <button
+                            id="stop-button"
+                            onclick="stopDetection()"
+                            class="btn btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="6" y="6" width="12" height="12"></rect>
+                            </svg>
+                            Stop Detection & Get Content
+                        </button>
+                        
+                        <p id="loading-message" class="loading-message hidden">
+                            Processing emotion and intent...
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const stopButton = document.getElementById('stop-button');
+        const loadingMessage = document.getElementById('loading-message');
+        const videoStream = document.getElementById('video_stream');
+        const userTextInput = document.getElementById('userText');
+
+
+        function stopDetection() {
+            stopButton.disabled = true;
+            stopButton.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Stopping...
+            `;
+            stopButton.classList.add('button-inactive');
+
+            loadingMessage.classList.remove('hidden');
+            videoStream.src = "";
+
+            const userText = encodeURIComponent(userTextInput.value.trim());
+
+            fetch(`{{ url_for('stop_detection') }}?user_text=${userText}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.redirect_url) {
+                        window.location.href = data.redirect_url;
+                    } else {
+                        throw new Error("Redirect URL missing");
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+
+                    stopButton.disabled = false;
+                    stopButton.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="6" width="12" height="12"></rect>
+                        </svg>
+                        Stop Detection & Get Content
+                    `;
+                    stopButton.classList.remove('button-inactive');
+                    loadingMessage.classList.add('hidden');
+                    videoStream.src = "{{ url_for('video_feed') }}";
+
+                    alert("Error stopping detection. Please try again.");
+                });
+        }
+
+    </script>
+</body>
+</html>

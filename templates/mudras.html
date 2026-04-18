@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Based Recommendation System - Mudras</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    
+    <style>
+        /* Intent Banner Styles */
+        .intent-banner {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: var(--spacing-md);
+            text-align: center;
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        /* Page Title Styles */
+        .page-title-section {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .page-title-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .page-title-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        /* Mudra Grid Styles */
+        .mudra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .mudra-card {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .mudra-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background-color: var(--bg-hover);
+        }
+        
+        .mudra-img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: contain;
+            background-color: var(--bg-primary);
+        }
+        
+        .mudra-content {
+            padding: var(--spacing-lg);
+        }
+        
+        .mudra-name {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.4;
+        }
+        
+        .mudra-benefit {
+            font-size: var(--font-size-sm);
+            color: var(--accent-calm);
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.4;
+        }
+        
+        .mudra-instruction {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .mudra-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .practice-button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .practice-button:hover {
+            background-color: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+        
+        /* Back Button Styles */
+        .back-section {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-md);
+        }
+        
+        .back-button:hover {
+            color: var(--primary-blue);
+            background-color: var(--bg-hover);
+        }
+        
+        /* Empty State Styles */
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-muted);
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .empty-state h3 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .empty-state a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .empty-state a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mudra-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .page-title-section h1 {
+                font-size: 2rem;
+            }
+            
+            .mudra-img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Mood Based Recommendation System</h1>
+                    <p>Personalized Mudra Recommendations</p>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('detector') }}" class="nav-link">Detector</a>
+                    <a href="{{ url_for('menu') }}?intent={{ intent }}" class="nav-link active">Menu</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Intent Banner -->
+            <div class="intent-banner">
+                Emotion: {{ emotion | upper }} | Intent: {{ intent | title }}
+            </div>
+
+            <!-- Page Title -->
+            <div class="page-title-section">
+                <h1>Mudra Recommendations</h1>
+                <p>Healing hand gestures for emotional balance</p>
+            </div>
+
+            <!-- Mudra Grid -->
+            {% if data %}
+                <div class="mudra-grid">
+                    {% for mudra in data %}
+                    <div class="mudra-card">
+                        <!-- Mudra Image -->
+                        <img src="{{ mudra.image }}" alt="{{ mudra.name }}" class="mudra-img">
+                        
+                        <!-- Mudra Content -->
+                        <div class="mudra-content">
+                            <div class="mudra-name">{{ mudra.name }}</div>
+                            <div class="mudra-benefit">{{ mudra.benefit }}</div>
+                            <div class="mudra-instruction">{{ mudra.instruction }}</div>
+                            
+                            <!-- Practice Button -->
+                            <div class="mudra-actions">
+                                <a href="#" class="practice-button" onclick="showPracticeInstructions('{{ mudra.name }}', '{{ mudra.instruction }}'); return false;">
+                                    Practice
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🙏</div>
+                    <h3>No mudra recommendations available</h3>
+                    <p>Please run the <a href="{{ url_for('detector') }}">emotion detector</a> first to get personalized mudra recommendations.</p>
+                </div>
+            {% endif %}
+
+            <!-- Back to Menu -->
+            <div class="back-section">
+                <a href="{{ url_for('menu') }}?intent={{ intent }}" class="back-button">
+                    ← Back to Menu
+                </a>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function showPracticeInstructions(mudraName, instruction) {
+            // Simple alert for practice instructions
+            // In future, this could be enhanced with modal or detailed instructions
+            alert(`Practice ${mudraName}:\n\n${instruction}\n\nHold for 5-10 minutes while breathing deeply.`);
+        }
+    </script>
+</body>
+</html>
